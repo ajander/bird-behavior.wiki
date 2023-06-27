@@ -1,0 +1,3 @@
+My WiFi microcontroller has arrived! I ended up going with the [Adafruit Feather Huzzah](https://www.adafruit.com/product/2821) for about $20, partly because it has such [excellent documentation](https://learn.adafruit.com/adafruit-feather-huzzah-esp8266/using-arduino-ide). I followed the **Using Arduino IDE** section to get set up. After installing the appropriate driver and the ESP8266 board package, I was ready to load sketches onto the board. 
+
+The Adafruit guide provides code for a couple of tests. First, I verified that the Feather was working with the simple Blink Test. Then I checked that I could connect to WiFi. Success! :tada:
