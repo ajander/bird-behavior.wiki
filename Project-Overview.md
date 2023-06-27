@@ -1,8 +1,6 @@
-# Bird Behavior App
+## Bird Behavior App
 
 <img src="https://github.com/ajander/urban-umbrella/blob/master/assets/finch_on_feeder2.jpg" alt="finch on a bird feeder" width="200">
-
-## Project Overview
 
 ### Goal
 To measure the rate at which the birds in my backyard are eating from the bird feeder and to display the data in a web app. The amount of food eaten in a given time period will be measured by the change in the weight of the bird feeder during that period.
