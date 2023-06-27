@@ -1,4 +1,4 @@
-### [Home](https://github.com/ajander/bird-behavior/wiki)
+### [Project Overview](https://github.com/ajander/bird-behavior/wiki/Project-Overview)
 
 ### Project Updates
 
