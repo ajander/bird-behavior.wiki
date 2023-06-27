@@ -2,4 +2,4 @@
 
 ### Project Updates
 
-* [2023‐06‐16: Sending Sensor Data to AWS IoT Core](https://github.com/ajander/bird-behavior/wiki/Jun-16,-2023:-Sending-Sensor-Data-to-AWS-IoT-Core)
+* [2023‐06‐16: Sending Sensor Data to AWS IoT Core](https://github.com/ajander/bird-behavior/wiki/2023%E2%80%9006%E2%80%9016:-Sending-Sensor-Data-to-AWS-IoT-Core)
