@@ -6,4 +6,6 @@ My plan is to send sensor data to AWS IoT Core and process it from there. I want
 
 In order to send sensor data to [AWS IoT Core](https://docs.aws.amazon.com/iot/index.html), I created an AWS account and then added a "Thing" in AWS IoT Core. While AWS itself has [pretty good documentation](https://docs.aws.amazon.com/iot/latest/developerguide/iot-moisture-setup.html) for this, I mostly used the following tutorial as a guide: [AWS IoT Core With ESP8266 & BME280 Sensor](https://iotprojectsideas.com/aws-iot-core-with-esp8266-bme280-sensor/). 
 
-Back in the Arduino IDE, I installed a couple of libraries (`ArduinoJson` and `PubSubClient`) and modified my ultrasonic sensor sketch to publish the distance measurements to an AWS topic, in addition to sending the data to the serial console. (Sample code from the tutorial I mentioned above was helpful here, too.) I uploaded the sketch to the Feather, and the moment of truth arrived. 
+Back in the Arduino IDE, I installed a couple of libraries (`ArduinoJson` and `PubSubClient`) and modified my ultrasonic sensor sketch to publish the distance measurements to an AWS topic, in addition to sending the data to the serial console. (Sample code from the tutorial I mentioned above was helpful here, too.) I uploaded the sketch to the Feather, and it was time to see my POC in action. 
+
+The sensor began collecting distance measurements, and I was able to see them arrive in AWS using the MQTT test client. That's a successful POC, folks! 🙌 
