@@ -2,9 +2,9 @@ In my [previous update](https://github.com/ajander/bird-behavior/wiki/2023%E2%80
 
 ### IDE Improvements
 
-My IDE of choice for non-embedded projects is Visual Studio Code. Sure, I can write my `.ino` files in there, but how do I compile and upload? Load new boards and libraries? Open a serial monitor console? It turns out this can all be done from the command line using [Arduino CLI](https://arduino.github.io/arduino-cli/0.33/). 
+My IDE of choice for non-embedded projects is Visual Studio Code. Sure, I can write my `.ino` files in there, but how do I compile and upload? Load new boards and libraries? Open a serial console? It turns out this can all be done from the command line using [Arduino CLI](https://arduino.github.io/arduino-cli/0.33/). 
 
-I installed Arduino CLI using the pre-built binary from the [Installation](https://arduino.github.io/arduino-cli/0.33/installation/) page. Adding the location of the extracted file to my path allowed VSCode to find it when I type `arduino-cli` commands in the VSCode terminal. The [Getting Started](https://arduino.github.io/arduino-cli/0.33/getting-started/) instructions included everything I needed in order to get my set-up configured.
+I installed Arduino CLI using the pre-built binary from the [Installation](https://arduino.github.io/arduino-cli/0.33/installation/) page. Adding the location of the extracted file to my path allowed VSCode to find it when I type `arduino-cli` commands in the VSCode terminal, and the [Getting Started](https://arduino.github.io/arduino-cli/0.33/getting-started/) instructions included everything I needed in order to get my set-up configured.
 
 The Arduino CLI commands I've been using the most are compile, upload, and open a serial monitor:
 * `arduino-cli compile --clean --fqbn esp8266:esp8266:huzzah /Users/adrienneanderson/bird-behavior/BirdFeeder`
@@ -15,7 +15,7 @@ These are a bit wordy, so I ended up writing a couple of bash scripts to run the
 
 There were a few things that tripped me up temporarily. For one thing, Arduino expects the `.ino` file to have the same name as its parent directory, so `arduino-cli` won't be able to find it if that's not the case. It was also a bit mysterious to me where `arduino-cli` was looking for the libraries used in my sketch. I eventually figured out that it uses the libraries folder in the downloads directory specified in the Arduino CLI `config.yaml`, although I still feel like there's more I need to understand about how these files get used during the compile process. 
 
-Lastly, as I was changing and testing my code, I had some surprising and frustrating moments when the `arduino-cli` uploaded an older version of the code rather than the current version! Apparently, there is some caching going on. I've been using the `--clean` flag in the compile command to clean up the build folder so that it doesn't use any cached build. There also appears to be an [`arduino-cli cache clean` command](https://arduino.github.io/arduino-cli/0.33/commands/arduino-cli_cache_clean/) but I haven't tried that out yet. Why anyone would want this caching feature is beyond me. 
+Lastly, as I was changing and testing my code, I had some surprising and frustrating moments when the `arduino-cli` command uploaded an older version of the code rather than the current version! Apparently, there is some caching going on. I've been using the `--clean` flag in the compile command to clean up the build folder so that it doesn't use a cached build. There also appears to be an [`arduino-cli cache clean`](https://arduino.github.io/arduino-cli/0.33/commands/arduino-cli_cache_clean/) command, but I haven't tried that out yet. Why anyone would want this caching feature is beyond me. 
 
 ### Code Improvements
 
@@ -27,7 +27,7 @@ BearSSL::X509List client_crt(client_cert);
 BearSSL::PrivateKey key(privkey);
 ```
 
-Which library did this come from, and what do all these things mean? It turns out that `Bear SL::WiFiClientSecure` is a class in the [`ESP8266WiFi` library](https://arduino-esp8266.readthedocs.io/en/latest/libraries.html), and there's [good documentation](https://arduino-esp8266.readthedocs.io/en/latest/esp8266wifi/bearssl-client-secure-class.html#bearssl-wificlientsecure-class) describing what all of these methods do. Ok, first problem solved. 
+Which library did this come from, and what do all these things mean? It turns out that `BearSSL::WiFiClientSecure` is a class in the [`ESP8266WiFi`](https://arduino-esp8266.readthedocs.io/en/latest/libraries.html) library, and there's [good documentation](https://arduino-esp8266.readthedocs.io/en/latest/esp8266wifi/bearssl-client-secure-class.html#bearssl-wificlientsecure-class) describing what all of these methods do. Ok, first problem solved. 
 
 That documentation actually helped answer my second question as well. In ESP8266 tutorials I found online, I kept seeing this section in people's code: 
 
@@ -47,14 +47,14 @@ void NTPConnect(void)
     now = time(nullptr);
   }
   Serial.println("done!");
-  // struct tm timeinfo;
-  // gmtime_r(&now, &timeinfo);
-  // Serial.print("Current time: ");
-  // Serial.print(asctime(&timeinfo));
+  struct tm timeinfo;
+  gmtime_r(&now, &timeinfo);
+  Serial.print("Current time: ");
+  Serial.print(asctime(&timeinfo));
 }
 ```
 
-I didn't completely understand this code, but I got the gist that it was retrieving the current time. I didn't care about the time, I just wanted to get sensor data and connect to WiFi and AWS to send it. But trial and error showed that if I didn't use the `NTPConnect` function, I couldn't connect to AWS. What the heck? So I was going to have to figure out what this code did and why I needed it. 
+I didn't completely understand this code, but I got the gist that it was retrieving the current time. I didn't care about the time, I just wanted to get sensor data and connect to WiFi and AWS to send it. But trial and error showed that if I didn't use the `NTPConnect()` function, I couldn't connect to AWS. What the heck? I was going to have to figure out what this code did and why I needed it. 
 
 Why I needed it was answered by the `BearSSL::WiFiClientSecure` docs:
 
@@ -76,7 +76,7 @@ within my `connectAWS()` function.
 
 ### Conclusion
 
-I didn't make much forward progress in my project in this update, but I do feel a lot happier about my IDE and the current state of my code. I can now use VSCode to write my Arduino code and I can use the integrated terminal for `arduino-cli` and `git` commands, so my code is now easy to upload and run and to keep version-controlled. I also feel better about the code now that I know what all the pieces in it are for and where they come from. Here is the current version:
+I didn't make much forward progress in my project in this update, but I do feel a lot happier about my IDE and the current state of my code. I can now use VSCode to write my Arduino code and I can use the integrated terminal for `arduino-cli` and `git` commands, so my code is easy to upload and run and to keep version-controlled. I also feel better about the code now that I know what all the pieces in it are for and where they come from. Here is the current version:
 
 ```
 #include <ESP8266WiFi.h>        // https://arduino-esp8266.readthedocs.io/en/latest/esp8266wifi/readme.html
@@ -98,7 +98,7 @@ int distance;
 #define MY_NTP_SERVER     "pool.ntp.org"             // https://www.pool.ntp.org/zone/us
 #define MY_TZ             "CST6CDT,M3.2.0,M11.1.0"   // https://github.com/nayarsystems/posix_tz_db/blob/master/zones.csv
  
-WiFiClientSecure wifi_client;
+BearSSL::WiFiClientSecure wifi_client;
  
 BearSSL::X509List cert(cacert);
 BearSSL::X509List client_crt(client_cert);
