@@ -27,9 +27,9 @@ BearSSL::X509List client_crt(client_cert);
 BearSSL::PrivateKey key(privkey);
 ```
 
-Which library did this come from, and what do all these things mean? It turns out that `Bear SL::WiFiClientSecure` is a class in the [`ESP8266WiFi` library](https://arduino-esp8266.readthedocs.io/en/latest/libraries.html), and there's [good documentation](https://arduino-esp8266.readthedocs.io/en/latest/esp8266wifi/bearssl-client-secure-class.html#bearssl-wificlientsecure-class) describing what all of these methods do. 
+Which library did this come from, and what do all these things mean? It turns out that `Bear SL::WiFiClientSecure` is a class in the [`ESP8266WiFi` library](https://arduino-esp8266.readthedocs.io/en/latest/libraries.html), and there's [good documentation](https://arduino-esp8266.readthedocs.io/en/latest/esp8266wifi/bearssl-client-secure-class.html#bearssl-wificlientsecure-class) describing what all of these methods do. Ok, first problem solved. 
 
-That documentation actually helped answer my second question. In ESP8266 tutorials I found online, I kept seeing this section in people's code: 
+That documentation actually helped answer my second question as well. In ESP8266 tutorials I found online, I kept seeing this section in people's code: 
 
 ```
 time_t now;
