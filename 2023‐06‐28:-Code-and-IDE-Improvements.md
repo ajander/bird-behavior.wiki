@@ -60,3 +60,17 @@ Why I needed it was answered by the `BearSSL::WiFiClientSecure` docs:
 
 > For setTrustAnchors and CertStore, the current time (set via SNTP) is used to verify the certificate against the list, so SNTP must be enabled and functioning before the connection is attempted. If you cannot use SNTP for some reason, you can manually set the “present time” that BearSSL will use to validate a certificate with this call where now is standard UNIX time.
 
+Ok, but why so much code just to set the time? And what is this business with `now` and `nowish`? I went down a few rabbit holes and eventually found [this enlightening conversation](https://forum.arduino.cc/t/getting-time-from-ntp-service-using-nodemcu-1-0-esp-12e/702333) with some very lengthy example code. My new personal hero Werner Rothschopf performed a great service to the community by boiling the example down to [the absolute essentials](https://werner.rothschopf.net/202011_arduino_esp8266_ntp_en.htm), and I was able to replace the entire code snippet above with three lines:
+
+```
+#define MY_NTP_SERVER     "pool.ntp.org"             // Source: https://www.pool.ntp.org/zone/us
+#define MY_TZ             "CST6CDT,M3.2.0,M11.1.0"   // Source: https://github.com/nayarsystems/posix_tz_db/blob/master/zones.csv
+```
+
+and 
+
+```
+configTime(MY_TZ, MY_NTP_SERVER);
+``` 
+within my `connectAWS()` function.
+
