@@ -8,7 +8,7 @@ In order to send sensor data to [AWS IoT Core](https://docs.aws.amazon.com/iot/i
 
 Back in the Arduino IDE, I installed a couple of libraries (`ArduinoJson` and `PubSubClient`) and modified my ultrasonic sensor sketch to publish the distance measurements to an AWS topic, in addition to sending the data to the serial console. (Sample code from the tutorial I mentioned above was helpful here, too.) I uploaded the sketch to the Feather, and it was time to see my POC in action. The sensor began collecting distance measurements, and I was able to see them arrive in AWS using the MQTT test client. That's a successful POC, folks! 🙌 
 
-<img src="https://github.com/ajander/urban-umbrella/blob/master/assets/POC_ultrasonic_circuit.jpg" alt="ultrasonic sensor circuit" width="200">
+<img src="https://github.com/ajander/urban-umbrella/blob/master/assets/POC_ultrasonic_circuit.jpg" alt="ultrasonic sensor circuit" width="400">
 
 The next step on the hardware side will be replacing the ultrasonic sensor with the load cell I actually plan to use in the project. It's also a 5V sensor, so it should be a simple swap. I have some soldering to do first, however, to connect the load cell and the [HX711 load cell amplifier](https://learn.sparkfun.com/tutorials/load-cell-amplifier-hx711-breakout-hookup-guide). 
 
