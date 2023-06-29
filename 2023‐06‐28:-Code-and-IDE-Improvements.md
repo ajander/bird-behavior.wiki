@@ -74,3 +74,9 @@ configTime(MY_TZ, MY_NTP_SERVER);
 ``` 
 within my `connectAWS()` function.
 
+### Conclusion
+
+VSCode, arduino-cli, git
+
+code that I understand, with links to all the relevant documentation
+
