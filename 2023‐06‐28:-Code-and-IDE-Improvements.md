@@ -19,3 +19,44 @@ Lastly, as I was changing and testing my code, I had some surprising and frustra
 
 ### Code Improvements
 
+My code questions revolved mainly around two specific sections of the sketch. The first was a section related to certificate validation: 
+
+```
+BearSSL::X509List cert(cacert);
+BearSSL::X509List client_crt(client_cert);
+BearSSL::PrivateKey key(privkey);
+```
+
+Which library did this come from, and what do all these things mean? It turns out that `Bear SL::WiFiClientSecure` is a class in the [`ESP8266WiFi` library](https://arduino-esp8266.readthedocs.io/en/latest/libraries.html), and there's [good documentation](https://arduino-esp8266.readthedocs.io/en/latest/esp8266wifi/bearssl-client-secure-class.html#bearssl-wificlientsecure-class) describing what all of these methods do. 
+
+That documentation actually helped answer my second question. In ESP8266 tutorials I found online, I kept seeing this section in people's code: 
+
+```
+time_t now;
+time_t nowish = 1510592825;
+
+void NTPConnect(void)
+{
+  Serial.print("Setting time using SNTP");
+  configTime(TIME_ZONE * 3600, 0 * 3600, "pool.ntp.org", "time.nist.gov");
+  now = time(nullptr);
+  while (now < nowish)
+  {
+    delay(500);
+    Serial.print(".");
+    now = time(nullptr);
+  }
+  Serial.println("done!");
+  // struct tm timeinfo;
+  // gmtime_r(&now, &timeinfo);
+  // Serial.print("Current time: ");
+  // Serial.print(asctime(&timeinfo));
+}
+```
+
+I didn't completely understand this code, but I got the gist that it was retrieving the current time. I didn't care about the time, I just wanted to get sensor data and connect to WiFi and AWS to send it. But trial and error showed that if I didn't use the `NTPConnect` function, I couldn't connect to AWS. What the heck? So I was going to have to figure out what this code did and why I needed it. 
+
+Why I needed it was answered by the `BearSSL::WiFiClientSecure` docs:
+
+> For setTrustAnchors and CertStore, the current time (set via SNTP) is used to verify the certificate against the list, so SNTP must be enabled and functioning before the connection is attempted. If you cannot use SNTP for some reason, you can manually set the “present time” that BearSSL will use to validate a certificate with this call where now is standard UNIX time.
+
