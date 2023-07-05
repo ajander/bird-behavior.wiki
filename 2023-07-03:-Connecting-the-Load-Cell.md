@@ -1,12 +1,12 @@
 In this update, I connected the load cell to my microcontroller and got to see load cell readings for the first time.
 
-#### Hardware Components
+### Hardware Components
 
 I selected this [10-kg load cell with a hook](https://www.sparkfun.com/products/21669) to measure the weight of the bird feeder. The max load I'll want to measure (full bird feeder with a few birds on it) is less than 1 kg, but the other load cells I found with the hook form factor had resolutions the same as or worse than this one. Furthermore, those load cells came from other providers and I preferred to order from SparkFun, given the good experiences I've had with them in the past. 
 
 Internally, the load cell consists of four strain gauges connected in a Wheatstone bridge. The resistances of the strain gauges change in response to a load, and the Wheatstone bridge converts that to a change in output voltage. This load cell is commonly paired with an [HX711 load cell amplifier](https://www.sparkfun.com/products/13879). In addition to making the signal from the Wheatstone bridge more measurable, the HX711 also performs analog-to-digital conversion. 
 
-#### Making Connections
+### Making Connections
 
 Time to set up a test circuit! The HX711 breakout board is labeled to match the colors of the load cell wires, making it easy to connect the load cell to the HX711. To connect the HX711 to my microcontroller, I consulted the [Load Cell Amplifier HX711 Breakout Hookup Guide](https://learn.sparkfun.com/tutorials/load-cell-amplifier-hx711-breakout-hookup-guide) and the [Adafruit Feather Huzzah ESP8266 Pinouts](https://learn.adafruit.com/adafruit-feather-huzzah-esp8266/pinouts). 
 
@@ -24,7 +24,7 @@ Note: On the Feather, 3V is the output from the 3.3V regulator.
 
 <img src="https://github.com/ajander/urban-umbrella/blob/master/assets/load_sensor_prototype_circuit3.png" alt="load cell prototype circuit" width="400">
 
-#### Calibration
+### Calibration
 
 The HX711 Hookup Guide includes a calibration sketch using the [HX711 Arduino Library](https://github.com/bogde/HX711) by Bogdan Necula. Starting from an initial value, the calibration sketch allows you to adjust a calibration factor until you get accurate readings in your desired weight units. The process entails hanging a series of known weights (at least two) from the load cell hook and adjusting the calibration factor up or down based on the current reading. Oh, how I miss the physics lab I had access to in my previous career as a physics teacher! A ring stand and a set of standard masses would have made this so much easier. With only household items available, I assembled this set-up:
 
@@ -34,7 +34,7 @@ The HX711 Hookup Guide includes a calibration sketch using the [HX711 Arduino Li
 
 After some fine-tuning, I found that a calibration factor of 244 resulted in relatively accurate readings in grams. When adjusting the calibration factor, it helps to remember that the raw sensor values are divided by the calibration factor to get the output reading. So if the reading is too high, it means you should increase the calibration factor so that the raw sensor value is divided by a larger number, resulting in a lower reading.
 
-#### Conclusion
+### Conclusion
 
 Seeing actual load cell readings gave me a more concrete feel for the level of precision I can expect:
 * When the load is stationary, the readings vary by about +/- 1 g
