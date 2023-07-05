@@ -28,6 +28,11 @@ The HX711 Hookup Guide includes a calibration sketch using the HX711 Arduino Lib
 
 (You might also notice in that photo that there's a connector between the load cell apparatus and the HX711 board so that I can easily separate them when needed. Credit goes to my partner for suggesting this idea and doing the soldering. 👍 )
 
+After some fine-tuning, I found that a calibration factor of 244 resulted in relatively accurate readings in grams. When adjusting the calibration factor, it helps to remember that the raw sensor values are divided by the calibration factor to get the output reading. So if the reading is too high, it means you should increase the calibration factor so that the raw sensor value is divided by a larger number.
+
+Some observations:
+
+
  
 
 [^1]: In the vernacular. Technically, grams measure mass, not weight. 
