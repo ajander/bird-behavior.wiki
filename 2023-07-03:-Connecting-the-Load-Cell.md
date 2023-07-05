@@ -26,7 +26,7 @@ Note: On the Feather, 3V is the output from the 3.3V regulator.
 
 #### Calibration
 
-The HX711 Hookup Guide includes a calibration sketch using the HX711 Arduino Library by Bogdan Necula ([github repo](https://github.com/bogde/HX711)). Starting from an initial value, the calibration sketch allows you to adjust a calibration factor until you get accurate readings in your desired weight units. The process entails hanging a series of known weights (at least two) from the load cell hook and adjusting the calibration factor up or down based on the current reading. Oh, how I miss the physics lab I had access to in my previous career as a physics teacher! A ring stand and a set of standard masses would have made this so much easier. As it was, though, I ended up using this set-up:
+The HX711 Hookup Guide includes a calibration sketch using the [HX711 Arduino Library](https://github.com/bogde/HX711) by Bogdan Necula. Starting from an initial value, the calibration sketch allows you to adjust a calibration factor until you get accurate readings in your desired weight units. The process entails hanging a series of known weights (at least two) from the load cell hook and adjusting the calibration factor up or down based on the current reading. Oh, how I miss the physics lab I had access to in my previous career as a physics teacher! A ring stand and a set of standard masses would have made this so much easier. As it was, though, I ended up using this set-up:
 
 <img src="https://github.com/ajander/urban-umbrella/blob/master/assets/load_sensor_calibration.png" alt="load cell calibration" width="400">
 
