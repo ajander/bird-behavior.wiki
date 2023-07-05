@@ -1,3 +1,12 @@
 I selected this [10-kg load cell with a hook](https://www.sparkfun.com/products/21669) to measure the weight of the bird feeder. The max load I'll want to measure (full bird feeder with a few birds on it) is less than 1 kg, but the other load cells I found with the hook form factor had resolutions the same as or worse than this one. Furthermore, those load cells came from other providers and I preferred to order from SparkFun, given the good experiences I've had with them in the past. 
 
 Internally, the load cell consists of four strain gauges connected in a Wheatstone bridge. The resistances of the strain gauges change in response to a load, and the Wheatstone bridge converts that to a change in output voltage. This load cell is commonly paired with an [HX711 load cell amplifier](https://www.sparkfun.com/products/13879). In addition to making the signal from the Wheatstone bridge more measurable, the HX711 also performs analog-to-digital conversion. 
+
+#### Making Connections
+
+Time to set up a test circuit! The HX711 breakout board is labeled to match the colors of the load cell wires, making it easy to connect the load cell to the HX711. To connect the HX711 to my microcontroller, I consulted the [Load Cell Amplifier HX711 Breakout Hookup Guide](https://learn.sparkfun.com/tutorials/load-cell-amplifier-hx711-breakout-hookup-guide) and the [Adafruit Feather Huzzah ESP8266 Pinouts](https://learn.adafruit.com/adafruit-feather-huzzah-esp8266/pinouts).  
+
+
+
+
+The load cell has free-dangling wires and the HX711 comes without headers, so it was time to pull out the trusty ol' soldering iron. My partner, who has more recent soldering experience than I do, did a lot of the hands-on work at this stage. He also suggested including a connector between the load cell and the HX711, to easily separate the circuitry from the sensor hook apparatus. With the headers attached to the HX711 and the load cell connected to the 
