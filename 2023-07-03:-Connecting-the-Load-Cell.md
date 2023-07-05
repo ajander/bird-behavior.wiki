@@ -4,7 +4,26 @@ Internally, the load cell consists of four strain gauges connected in a Wheatsto
 
 #### Making Connections
 
-Time to set up a test circuit! The HX711 breakout board is labeled to match the colors of the load cell wires, making it easy to connect the load cell to the HX711. To connect the HX711 to my microcontroller, I consulted the [Load Cell Amplifier HX711 Breakout Hookup Guide](https://learn.sparkfun.com/tutorials/load-cell-amplifier-hx711-breakout-hookup-guide) and the [Adafruit Feather Huzzah ESP8266 Pinouts](https://learn.adafruit.com/adafruit-feather-huzzah-esp8266/pinouts).  
+Time to set up a test circuit! The HX711 breakout board is labeled to match the colors of the load cell wires, making it easy to connect the load cell to the HX711. To connect the HX711 to my microcontroller, I consulted the [Load Cell Amplifier HX711 Breakout Hookup Guide](https://learn.sparkfun.com/tutorials/load-cell-amplifier-hx711-breakout-hookup-guide) and the [Adafruit Feather Huzzah ESP8266 Pinouts](https://learn.adafruit.com/adafruit-feather-huzzah-esp8266/pinouts). 
+
+The HX711 pins are: 
+* VDD - digital supply voltage used to set the logic level
+* VCC - analog voltage to power the load cell
+* DAT
+* CLK
+* GND
+
+According to the docs, VCC and VDD need to be connected to 2.7-5 V. It turns out that connecting them both to 3.3 V is enough to power the load cell, and also ensures that the logic signals sent to the Feather are 3.3 V. (The Feather GPIO pins use 3.3 V and are **not** 5-V compatible.) I connected the HX711 pins to the Feather as follows:
+
+| HX711 | Feather |
+| :---: | :---: |
+| VDD | 3V |
+| VCC | 3V |
+| DAT | GPIO14 |
+| CLK | GPIO12 |
+| GND | GND |
+
+Note: On the Feather, 3V is the output from the 3.3V regulator.
 
 
 
