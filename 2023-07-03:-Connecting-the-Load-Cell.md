@@ -26,7 +26,8 @@ The HX711 Hookup Guide includes a calibration sketch using the HX711 Arduino Lib
 
 <img src="https://github.com/ajander/urban-umbrella/blob/master/assets/load_sensor_calibration.png" alt="load cell calibration" width="400">
 
+(You might also notice in that photo that there's a connector between the load cell apparatus and the HX711 board so that I can easily separate them when needed. Credit goes to my partner for suggesting this idea and doing the soldering. 👍 )
 
-The load cell has free-dangling wires and the HX711 comes without headers, so it was time to pull out the trusty ol' soldering iron. My partner, who has more recent soldering experience than I do, did a lot of the hands-on work at this stage. He also suggested including a connector between the load cell and the HX711, to easily separate the circuitry from the sensor hook apparatus. With the headers attached to the HX711 and the load cell connected to the 
+ 
 
 [^1]: In the vernacular. Technically, grams measure mass, not weight. 
