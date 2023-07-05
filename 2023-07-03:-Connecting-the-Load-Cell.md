@@ -18,7 +18,7 @@ The HX711 has pins for VDD, the digital supply voltage used to set the logic lev
 
 Note: On the Feather, 3V is the output from the 3.3V regulator.
 
-<img src="https://github.com/ajander/urban-umbrella/blob/master/assets/load_sensor_prototype_circuit.jpg" alt="load cell prototype circuit" width="400">
+<img src="https://github.com/ajander/urban-umbrella/blob/master/assets/load_sensor_prototype_circuit3.png" alt="load cell prototype circuit" width="400">
 
 
 
