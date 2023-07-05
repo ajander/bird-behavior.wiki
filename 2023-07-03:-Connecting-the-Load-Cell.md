@@ -20,6 +20,11 @@ Note: On the Feather, 3V is the output from the 3.3V regulator.
 
 <img src="https://github.com/ajander/urban-umbrella/blob/master/assets/load_sensor_prototype_circuit3.png" alt="load cell prototype circuit" width="400">
 
+#### Calibration
+
+The HX711 Hookup Guide includes a calibration sketch using the HX711 Arduino Library by Bogdan Necula ([github repo](https://github.com/bogde/HX711)). Starting from an initial value, the calibration sketch allows you to adjust a calibration factor until you get accurate readings in the desired weight units. 
 
 
 The load cell has free-dangling wires and the HX711 comes without headers, so it was time to pull out the trusty ol' soldering iron. My partner, who has more recent soldering experience than I do, did a lot of the hands-on work at this stage. He also suggested including a connector between the load cell and the HX711, to easily separate the circuitry from the sensor hook apparatus. With the headers attached to the HX711 and the load cell connected to the 
+
+[^1]: In the vernacular. Technically, grams measure mass, not weight. 
