@@ -42,6 +42,6 @@ Seeing actual load cell readings gave me a more concrete feel for the level of p
 
 For reference, a sparrow is about 20 g, and 1 g is equivalent to about 20 sunflower seeds. So this resolution should be good enough for me to detect birds arriving and departing. As far as measuring the rate at which they're eating seeds, I should be able to get good numbers for this at an hourly level. Whether I'll be able to get more granular than that remains to be seen. 
 
-It feels great to know that the load cell I bought will work for this project! I'll be doing some follow-up investigation, however, to try to answer a couple of questions:
+It feels great to know that the load cell I bought will work for this project. I'll be doing some follow-up investigation, however, to try to answer a couple of questions:
 * How much will the readings creep over time?
 * How does temperature affect the sensor values? Do I need to develop a temperature-dependent calibration constant and add a sensor to measure temperature at the load cell location?
