@@ -36,7 +36,7 @@ After some fine-tuning, I found that a calibration factor of 244 resulted in rel
 
 #### Conclusion
 
-Observations:
+Seeing actual load cell readings gave me a more concrete feel for the precision I can expect.
 * When the load is stationary, the readings vary by about +/- 1 g
 * When the load is swinging (as my bird feeder often does), the readings vary by about +/- 3 g
 
