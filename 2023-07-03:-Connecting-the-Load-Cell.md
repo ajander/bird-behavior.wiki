@@ -1,0 +1,1 @@
+A load cell is what I'm using to measure the weight of the bird feeder. 
